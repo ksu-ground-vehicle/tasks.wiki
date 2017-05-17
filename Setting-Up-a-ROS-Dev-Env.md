@@ -46,7 +46,23 @@ ros kinetic
 sudo apt-get -y --force-yes install git vim ros-kinetic-cv-bridge ros-kinetic-image-view ros-kinetic-camera-calibration* ros-kinetic-mavros* build-essential cmake ros-kinetic-pcl-ros pkg-config libgtk2.0-dev libavcodec-dev libavformat-dev libswscale-dev python-dev python-numpy libtbb2 ros-kinetic-image-transport ros-kinetic-mavlink ros-kinetic-cmake-modules ros-kinetic-control-toolbox ros-kinetic-libmavconn ros-kinetic-libsensors-monitor ros-kinetic-image-proc ros-kinetic-key-teleop 
 ```
 
-## 4. (ODROID) Install OpenCV with Hardware Optimizations
+## 4. Install OpenCV
+### Regular
+```bash
+cd
+git clone https://github.com/Itseez/opencv.git
+cd opencv
+git checkout 3.1.0
+mkdir cv3-release
+cd cv3-release
+cmake .. -DCMAKE_BUILD_TYPE=Release \
+-DWITH_CUDA=OFF -DWITH_OPENMP=ON  \
+-DCMAKE_C_FLAGS="-std=c11 -march=native" -DCMAKE_CXX_FLAGS="-std=c++11 -march=native" \
+-DENABLE_NEON=ON -DENABLE_VFPV3=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF \
+-DWITH_TBB=ON -DBUILD_TBB=ON
+make -j8
+```
+### (ODROID) Install OpenCV with Hardware Optimizations
 Don't forget to enable the vectorized floating point coprocessors.
 ```
 cd
