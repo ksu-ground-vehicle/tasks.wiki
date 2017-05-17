@@ -58,7 +58,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release \
 -DWITH_CUDA=OFF \
 -DCMAKE_C_FLAGS="-std=c11 -march=native" -DCMAKE_CXX_FLAGS="-std=c++11 -march=native" \
 -DBUILD_PERF_TESTS=OFF
-make -j8
+make -j$(nproc)
 ```
 ### (ODROID) Install OpenCV with Hardware Optimizations
 Don't forget to enable the vectorized floating point coprocessors.
@@ -74,7 +74,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_C_FLAGS="-std=c11 -march=native" -DCMAKE_CXX_FLAGS="-std=c++11 -march=native" \
 -DENABLE_NEON=ON -DENABLE_VFPV3=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF \
 -DWITH_TBB=ON -DBUILD_TBB=ON
-make -j8
+make -j$(nproc)
 ```
 
 ## 5. Vars for ROS swarm (optional)
