@@ -77,13 +77,13 @@ cmake .. -DCMAKE_BUILD_TYPE=Release \
 make -j8
 ```
 
-## 10. Vars for ROS swarm (optional)
+## 5. Vars for ROS swarm (optional)
 ```bash
 echo "#export ROS_IP=192.168.1.97" >> ~/.bashrc
 echo "#export ROS_MASTER_URI=http://192.168.1.92:11311" >> ~/.bashrc
 ```
 
-## 11. Github config
+## 6. Github config
 This is optional, but I like to do it.
 ```bash
 git config --global credential.helper cache
